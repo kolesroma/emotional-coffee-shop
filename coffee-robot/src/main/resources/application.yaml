@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: coffee-robot
+  datasource:
+    url: jdbc:postgresql://localhost:5431/coffee_robot
+    username: postgres
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+  liquibase:
+    change-log: classpath:db/migration/changelog.yaml
+
+app:
+  services:
+    ai-service:
+      base-url: http://localhost:8000
+      get-face-embedding: /api/v1/face/embedding
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-time-ms: 3600000
+  security:
+    public-urls:
+      - /api/v1/users
+      - /api/v1/users/login
+      - /images/**
+      - /error/**
+      - /swagger-ui/**
+      - /v3/api-docs/**

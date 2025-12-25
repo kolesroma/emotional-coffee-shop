@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: db/migration/v0001_init.sql
+  - include:
+      file: db/migration/v0002_add_menu.sql
+  - include:
+      file: db/migration/v0003_change_menu_item_url_type.sql
+  - include:
+      file: db/migration/v0004_add_group_emotions.sql
+  - include:
+      file: db/migration/v0005_add_emotion_profile.sql
